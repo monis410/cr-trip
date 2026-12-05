@@ -392,10 +392,13 @@ const PLAN = {
     { n:'Cabuya', d:'עצירה לארוחה או קפה.' },
     { n:'Montezuma', d:'ביקור בעיירה.' },
     { n:'Montezuma Waterfalls', d:'רק אם השביל במצב טוב ולא חלק מדי.', kind:'opt' } ]},
-  '2026-12-06': { title:'חופים ובריכות סלע', acts:[
-    { n:'Playa Hermosa / Mal País', d:'בבוקר סביב שעת השפל, לראות בריכות סלע טבעיות.' },
-    { n:'המשך היום', d:'ים, קפה, מסעדה, קריאה ושקיעה.', kind:'free' } ],
-    rule:'יום מנוחה מכוון. לא למלא אותו באטרקציות.' },
+  '2026-12-06': { title:'בריכות סלע ואי הצבים', acts:[
+    { n:'Playa Hermosa / Mal País', d:'06:30–08:00 בריכות סלע. השפל ב-06:52, ומיד אחריו המים מתחילים לעלות.', tip:'לחזור בזמן לארוחת הבוקר במלון. לא לעלות על סלעים חלקים עם אצות.' },
+    { n:'בוקר רגוע במלון', d:'ארוחת בוקר, בריכה ומנוחה לפני הסיור.', kind:'free' },
+    { n:'Muchacha - Surf Bar & Resto', d:'11:30 ארוחת צהריים קלה, כמה דקות מהמלון. פתוח מ-11:00.', tip:'לא להעמיס לפני הסירה. אפשר גם ארוחה מוקדמת במלון.' },
+    { n:'סיור לאי הצבים', d:'13:00 איסוף מהקבלה של Manala Hotel. סיור אחר הצהריים ל-Isla Tortuga.', tip:'להיות בקבלה ב-12:50. השקיעה בערך ב-17:20, כנראה חוזרים אחריה.' },
+    { n:'ערב', d:'ארוחת ערב פשוטה ליד המלון אחרי החזרה.', kind:'free' } ],
+    rule:'הבוקר נשאר רגוע. לא להוסיף פעילות לפני האיסוף.' },
   '2026-12-07': { title:'מעבורת והגעה לדומיניקל', acts:[
     { n:'יציאה מסנטה תרזה', d:'בסביבות 07:00, אחרי צ׳ק־אאוט מ-Manala Hotel. הנסיעה לפקרה כשעה ורבע.', tip:'לבקש מהמלון ערב לפני ארוחת בוקר ארוזה או מוקדמת.' },
     { n:'מעבורת Paquera–Puntarenas', d:'09:00 הפלגה לפונטרנס. חובה להתייצב ברציף בפקרה עד 08:30.', tip:'מי שמאחר מאבד את המקום בלי החזר.' },
@@ -529,6 +532,8 @@ const INFO = {
   'Montezuma': { q:'Montezuma, Puntarenas' },
   'Montezuma Waterfalls': { q:'Montezuma Waterfall trail' },
   'Playa Hermosa / Mal País': { q:'Playa Hermosa, Santa Teresa, Costa Rica' },
+  'Muchacha - Surf Bar & Resto': { q:'Muchacha Surf Bar & Resto, Santa Teresa, Costa Rica' },
+  'סיור לאי הצבים': { q:'Isla Tortuga, Costa Rica', info:['איסוף: הקבלה של Manala Hotel, 6.12 בשעה 13:00.'] },
   'חוף דומיניקל ושקיעה': { q:'Playa Dominical' },
   'Sirena Station': { q:'La Perla del Sur, Sierpe de Osa', ticket:{ code:'2211202604', txt:'סיור מוזמן ושולם (‎$169.06 ב-PayPal): Sirena Station Corcovado Day Tour, 10.12, יציאה 07:00 מ-La Perla del Sur בסיירפה. מבוגר אחד. אישור 2211202604, דרך Uvita Information Center.' }, info:[
     'המפעיל: Perla del Sur, איש קשר Jorge Uribe או David. טלפון/וואטסאפ: ‎+506 2788 1082.',
@@ -584,7 +589,7 @@ const DAYX = {
   '2026-12-03': { bring:['שכבות','מעיל גשם','נעליים עם אחיזה','מים','משקפת','דרכון','מייל אישור הסיור'] },
   '2026-12-04': { bring:['בגד ים'], tip:'מעבורת 12:00 מפונטרנס. להתייצב ברציף עד 11:30.', link:{ t:'לוח הזמנים של Naviera Tambor', u:'https://www.google.com/search?q=' + encodeURIComponent('Naviera Tambor Puntarenas Paquera horario') } },
   '2026-12-05': { bring:['מים ואוכל קל','סנדלי שטח','קרם הגנה','בגד ים'] },
-  '2026-12-06': { bring:['בגד ים','נעלי מים לבריכות הסלע'], tide:'Mal Pais Costa Rica' },
+  '2026-12-06': { bring:['נעלי מים לבריכות הסלע','בגד ים ומגבת','קרם הגנה ידידותי לשונית','כובע ומשקפי שמש','בקבוק מים','שקית אטומה לטלפון','מזומן לטיפ','חולצה ארוכה לחזרה בערב','כדור נגד בחילה, למי שנוטה'], tide:'Mal Pais Costa Rica', tip:'שפל ב-06:52. איסוף לסיור ב-13:00 מהקבלה.' },
   '2026-12-07': { via:['Naviera Tambor Paquera ferry terminal','Tribe Boutique Hotel, Dominical'], bring:['כרטיס מעבורת (QR)','בגד ים'], tip:'מעבורת 09:00 מפקרה. להתייצב ברציף עד 08:30.' },
   '2026-12-08': { via:['9.1568423,-83.7477391'], bring:['בגד ים ומגבת','נעלי מים או כפכפים','בקבוק מים','דוחה יתושים','קרם הגנה ידידותי לשונית','כדור נגד בחילה, למי שנוטה'] },
   '2026-12-09': { bring:['כרטיס אשראי לכניסה','מזומן לחניה','מים ואוכל','ציוד שנורקל'], tide:'Uvita Costa Rica' },
@@ -613,6 +618,7 @@ const TOBOOK = [
   { id:'nightwalk', date:'2026-12-02', t:'Monteverde – סיור לילה', m:'הוזמן: 18:00, קוד AS-SNXC-60362', done:true },
   { id:'rionegro', date:'2026-12-01', t:'Río Negro Hot Springs – כרטיס יומי', m:'הוזמן: 15:00, הזמנה GPWWJL', done:true },
   { id:'mvreserve', date:'2026-12-03', t:'Monteverde – כרטיס למסלול + Natural History Walk', m:'הוזמן: 09:00, קוד AS-LQPC-60364', done:true },
+  { id:'tortuga', date:'2026-12-06', t:'Isla Tortuga – סיור אחר הצהריים', m:'הוזמן: איסוף מקבלת Manala Hotel ב-13:00', done:true },
   { id:'corcovado', date:'2026-12-10', t:'Corcovado – סיור מאורגן', m:'הוזמן: Sirena מסיירפה 07:00, אישור 2211202604', done:true },
   { id:'cano', date:'2026-12-08', t:'Isla del Caño – סיור שנורקלינג', m:'הוזמן: 06:30 מאוביטה, אישור 2211202605', done:true },
   { id:'tapanti', date:'2026-12-12', t:'Tapantí – כרטיס כניסה', m:'הוזמן: כניסה 08:00–09:40, אימות C0AAC0', done:true },
