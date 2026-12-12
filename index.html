@@ -427,9 +427,13 @@ const PLAN = {
     { n:'Tapantí National Park', d:'כניסה 08:00–09:40. מסלול קצר של כשעתיים בפארק.' },
     { n:'Lankester Botanical Garden', d:'אם יורד גשם חזק או שתנאי השבילים לא טובים.', kind:'alt' },
     { n:'Punta Uva', d:'אחר הצהריים, חוף רגוע בלבד.', kind:'free' } ]},
-  '2026-12-13': { title:'יום מנוחה', acts:[
-    { n:'Punta Uva', d:'מנוחה, חוף ושחייה.', kind:'free' },
-    { n:'Puerto Viejo / Playa Cocles', d:'אחר הצהריים, אם בא.', kind:'opt' } ]},
+  '2026-12-13': { title:'חיות, שוקולד וחוף', acts:[
+    { n:'Jaguar Rescue Center', d:'סיור באנגלית 9:30, כשעה וחצי. להגיע ב-9:15.', g:'מרכז שיקום לחיות בר: עצלנים, קופים, טוקנים ועוד.' },
+    { n:'Caribeans Chocolate', d:'קפה ושוקולד ב-Cocles, 5 דקות מה-Jaguar.' },
+    { n:'Beach Break', d:'ארוחת צהריים על החוף ב-Cocles.' },
+    { n:'Punta Uva', d:'מנוחה ושחייה ליד המלון.', kind:'free' },
+    { n:'Ara Manzanillo', d:'15:00–16:00. לצאת מהמלון ב-14:40. עלייה תלולה בסוף, לא צריך 4x4.', g:'תוכי מקאו ירוקים שעפים חופשי ביער.' },
+    { n:'ארוחת ערב בפוארטו ויֶחו', d:'Cacao Huasi או KOKi Beach.', kind:'opt' } ]},
   '2026-12-14': { title:'Cahuita National Park', acts:[
     { n:'Cahuita National Park', d:'סיור מודרך של Cahuita Tours (הוזמן דרך הקבלה): הליכה מ-Playa Blanca עד Puerto Vargas, עם עצירות לשחייה. 5–6 שעות כולל הסעה. כולל כניסה, מדריך, פירות וארוחת צהריים.', g:'מומלץ מאוד, כדי לראות עצלנים, קופים, בזיליסקים, נחשים וציפורים.' },
     { n:'Punta Uva', d:'אחר הצהריים, חזרה ומנוחה.', kind:'free' } ],
@@ -566,6 +570,16 @@ const INFO = {
     'שביל Oropéndola קל, כ-1.2 ק"מ. אסור לשחות בנהר.' ]},
   'Lankester Botanical Garden': { q:'Jardín Botánico Lankester' },
   'Punta Uva': { q:'Playa Punta Uva' },
+  'Jaguar Rescue Center': { q:'Jaguar Rescue Center, Punta Cocles', ticket:{ code:'142238', txt:'כרטיס מוזמן ושולם (‎$35.13, כולל תרומה של $5): 13.12, סיור באנגלית 9:30, כרטיס אחד. הכרטיס במייל מ-Jaguar Rescue Center.' }, info:[
+    'להגיע 15 דקות לפני. הכרטיס במייל, אפשר להציג מהטלפון.',
+    'טלפון: +506 2750-0710' ]},
+  'Caribeans Chocolate': { q:'Caribeans Chocolate and Coffee, Playa Cocles' },
+  'Beach Break': { q:'Beach Break Bar & Restaurant, Playa Cocles' },
+  'Ara Manzanillo': { q:'Ara Manzanillo', info:[
+    'חובה להזמין מראש: aramanzanillo.checkfront.com/reserve',
+    '20$ למבוגר. טלפון/ווטסאפ: +506 8971-1436',
+    'כ-12 ק"מ מפוארטו ויֶחו לכיוון מנסניו, פנייה ימינה, 500 מ\' עד השער ואז שמאלה בעלייה התלולה.' ]},
+  'ארוחת ערב בפוארטו ויֶחו': { q:'Cacao Huasi, Puerto Viejo' },
   'Cahuita National Park': { q:'Cahuita National Park, Kelly Creek entrance', info:[
     'כניסת Kelly Creek במרכז Cahuita: בתרומה, במזומן. כניסת Puerto Vargas: בתשלום.',
     'פתוח 8:00–16:00. השביל לאורך החוף 8.3 ק"מ, ורוב המבקרים הולכים חצי וחוזרים (3–4 שעות).',
@@ -600,6 +614,7 @@ const DAYX = {
   '2026-12-10': { via:['La Perla del Sur, Sierpe de Osa'], bring:['נעלי הליכה סגורות + גרביים בשקית אטומה','סנדלי מים לנחיתה','מעיל גשם','בקבוק רב-פעמי (אסור פלסטיק חד-פעמי)','כובע, דוחה יתושים, קרם הגנה','בגדים להחלפה','בגד ים','חטיפים','צילום של הדרכון בטלפון'] },
   '2026-12-11': { via:['Restaurante 2020, División','Ruinas de Ujarrás','Mirador de Orosi','Orosi Lodge'], bring:['מעיל חם להרים'] },
   '2026-12-12': { via:['Parque Nacional Tapantí Macizo de la Muerte'], bring:['מעיל גשם','נעליים סגורות','כרטיס SINAC','דרכון'] },
+  '2026-12-13': { bring:['כרטיס Jaguar בטלפון','בגד ים ומגבת','דוחה יתושים','קרם הגנה','מזומן'] },
   '2026-12-14': { bring:['כובע','קרם הגנה','דוחה יתושים','נעליים או סנדלים לחציית נחלים','בגד ים ומגבת','בקבוק מים','מזומן לתשלום הסיור'] }
 };
 
@@ -625,6 +640,8 @@ const TOBOOK = [
   { id:'corcovado', date:'2026-12-10', t:'Corcovado – סיור מאורגן', m:'הוזמן: Sirena מסיירפה 07:00, אישור 2211202604', done:true },
   { id:'cano', date:'2026-12-08', t:'Isla del Caño – סיור שנורקלינג', m:'הוזמן: 06:30 מאוביטה, אישור 2211202605', done:true },
   { id:'tapanti', date:'2026-12-12', t:'Tapantí – כרטיס כניסה', m:'הוזמן: כניסה 08:00–09:40, אימות C0AAC0', done:true },
+  { id:'jaguar', date:'2026-12-13', t:'Jaguar Rescue Center – סיור 9:30', m:'הוזמן: הזמנה 142238, סיור באנגלית', done:true },
+  { id:'ara', date:'2026-12-13', t:'Ara Manzanillo – סיור 15:00', m:'להזמין באתר aramanzanillo.checkfront.com' },
   { id:'cahuitatour', date:'2026-12-14', t:'Cahuita – סיור מודרך', m:'הוזמן דרך הקבלה, Cahuita Tours. לאשר שעת איסוף ולשלם ($50 + מס)' },
   { id:'delayback', date:'2026-12-16', when:'עד 6 שעות לפני ההמראה ב-16.12', t:'הרשמה לשירות עיכוב טיסה – חזור', m:'פספורטכארד' }
 ];
