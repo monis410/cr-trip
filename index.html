@@ -1233,10 +1233,29 @@ $view.addEventListener('change', e => {
   cb.closest('.ck').classList.toggle('done', cb.checked);
 });
 
+let LIVE = null;
+try { LIVE = JSON.parse(localStorage.getItem('cr-live') || 'null'); } catch (_) {}
+function liveBox(){
+  if (!LIVE || !LIVE.flight) return '';
+  const today = new Date().toLocaleDateString('en-CA');
+  if (LIVE.date && LIVE.date < today) return '';
+  const gate = LIVE.gate ? `שער <b>${LIVE.gate}</b>` : 'השער עוד לא פורסם';
+  const upd = LIVE.updated ? ` · עודכן ${LIVE.updated}` : '';
+  const st = LIVE.status ? ` · ${LIVE.status}` : '';
+  return `<div class="notice" role="status">${icon('plane',22)}<span><b>${LIVE.flight}</b> מציריך: ${gate}${st}<br><small>${LIVE.dep || ''}${upd}</small></span></div>`;
+}
+function loadLive(){
+  fetch(DOCBASE + 'status.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(j => { if (!j) return; LIVE = j; try { localStorage.setItem('cr-live', JSON.stringify(j)); } catch (_) {} render(true); })
+    .catch(() => {});
+}
+setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 120000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadLive(); });
 function render(keep){
   const key = (location.hash || '#home').slice(1);
   const r = ROUTES[key] ? key : 'home';
-  $view.innerHTML = ROUTES[r]();
+  $view.innerHTML = ((r === 'home' || r === 'flights') ? liveBox() : '') + ROUTES[r]();
   if (!keep) { $view.classList.remove('view'); void $view.offsetWidth; $view.classList.add('view'); }
   document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.tab === TAB_OF[r] ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   if (!keep) window.scrollTo(0,0);
@@ -1283,6 +1302,7 @@ function toast(msg){ const t = document.getElementById('toast'); t.textContent =
 window.addEventListener('hashchange', () => render(false));
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 render();
+loadLive();
 </script>
 
 </body>

@@ -1,5 +1,5 @@
 /* שומר את האפליקציה בטלפון כדי שתעבוד גם בלי קליטה. להעלות את המספר בכל עדכון */
-const VERSION = 'cr-v42';
+const VERSION = 'cr-v43';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   ...['sj1','fortuna','bijagua','rincon','monteverde','teresa','dominical','orosi','puertoviejo','sj2','poas','mistico','float','tenorio','pailas','ferry','ferry2','tapanti','car'].map(id => './docs/' + id + '.pdf')];
 
@@ -17,6 +17,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // תחזית: תמיד מהרשת. אם אין קליטה, האפליקציה משתמשת בתחזית האחרונה ששמרה
   if (url.hostname === 'api.open-meteo.com') return;
+  // מצב הטיסה (שער): תמיד מהרשת
+  if (url.pathname.endsWith('/status.json')) return;
   // כרטיסים ואישורים (PDF): קודם מהזיכרון, כדי שייפתחו גם בלי קליטה
   if (url.pathname.endsWith('.pdf')) {
     e.respondWith(caches.match(url.href, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
