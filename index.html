@@ -1242,7 +1242,9 @@ function liveBox(){
   const gate = LIVE.gate ? `שער <b>${LIVE.gate}</b>` : 'השער עוד לא פורסם';
   const upd = LIVE.updated ? ` · עודכן ${LIVE.updated}` : '';
   const st = LIVE.status ? ` · ${LIVE.status}` : '';
-  return `<div class="notice" role="status">${icon('plane',22)}<span><b>${LIVE.flight}</b> מציריך: ${gate}${st}<br><small>${LIVE.dep || ''}${upd}</small></span></div>`;
+  const arr = LIVE.arr ? `<br>${LIVE.arr}` : '';
+  const conn = LIVE.conn ? `<br><b>${LIVE.conn}</b>` : '';
+  return `<div class="notice" role="status">${icon('plane',22)}<span><b>${LIVE.flight}</b> מציריך: ${gate}${st}${arr}${conn}<br><small>${LIVE.dep || ''}${upd}</small></span></div>`;
 }
 function loadLive(){
   fetch(DOCBASE + 'status.json?t=' + Date.now(), { cache: 'no-store' })
